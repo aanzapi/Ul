@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ucapan Ulang Tahun Aanz 🎉</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 22px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      max-width: 400px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    form input, form textarea, form button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    form button {
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #444;
+    }
+    .ucapan-list {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .ucapan {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .ucapan h4 {
+      margin: 0;
+      color: #333;
+    }
+    .ucapan p {
+      margin: 5px 0 0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>🎂 Ucapan Ulang Tahun untuk Aanz 🎂</header>
+
+  <form id="formUcapan">
+    <input type="text" id="nama" placeholder="Masukkan namamu" required>
+    <textarea id="pesan" placeholder="Tulis ucapanmu..." required></textarea>
+    <button type="submit">Kirim Ucapan</button>
+  </form>
+
+  <div class="ucapan-list" id="ucapanList"></div>
+
+  <script>
+    const API_URL = "https://68c7a37f5d8d9f514732699f.mockapi.io/Aan/nama"; 
+
+    async function getUcapan() {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const list = document.getElementById("ucapanList");
+      list.innerHTML = "";
+      data.reverse().forEach(item => {
+        const div = document.createElement("div");
+        div.className = "ucapan";
+        div.innerHTML = `<h4>${item.nama}</h4><p>${item.pesan}</p>`;
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("formUcapan").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      const pesan = document.getElementById("pesan").value;
+
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nama, pesan })
+      });
+
+      document.getElementById("nama").value = "";
+      document.getElementById("pesan").value = "";
+
+      getUcapan();
+      alert("Terima kasih! Ucapanmu sudah terkirim 🎉");
+    });
+
+    getUcapan();
+  </script>
+</body>
+</html>
