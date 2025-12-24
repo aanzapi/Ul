@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Controller</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-github"></i> GitHub Controller</h1>
+            <p class="subtitle">Kelola repository GitHub kamu dengan mudah</p>
+        </header>
+
+        <div class="auth-section">
+            <h2><i class="fas fa-key"></i> Konfigurasi Token</h2>
+            <div class="input-group">
+                <label for="githubToken"><i class="fas fa-user-secret"></i> GitHub Personal Access Token:</label>
+                <input type="password" id="githubToken" placeholder="Masukkan token GitHub kamu">
+                <button onclick="saveToken()" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Simpan Token
+                </button>
+                <button onclick="clearToken()" class="btn btn-secondary">
+                    <i class="fas fa-trash"></i> Hapus Token
+                </button>
+            </div>
+            <p class="note">
+                <i class="fas fa-info-circle"></i> Token disimpan secara lokal di browser. 
+                <a href="https://github.com/settings/tokens" target="_blank">Buat token baru</a>
+            </p>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3><i class="fas fa-bars"></i> Menu</h3>
+                <ul class="menu">
+                    <li onclick="showSection('repo-list')" class="active">
+                        <i class="fas fa-list"></i> Daftar Repo
+                    </li>
+                    <li onclick="showSection('create-repo')">
+                        <i class="fas fa-plus-circle"></i> Buat Repo Baru
+                    </li>
+                    <li onclick="showSection('file-explorer')">
+                        <i class="fas fa-folder"></i> File Explorer
+                    </li>
+                    <li onclick="showSection('upload-zip')">
+                        <i class="fas fa-file-archive"></i> Upload ZIP
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content-area">
+                <!-- Section: Daftar Repo -->
+                <div id="repo-list" class="section active">
+                    <h2><i class="fas fa-book"></i> Repository Saya</h2>
+                    <button onclick="loadRepositories()" class="btn btn-primary">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                    <div id="repos-container" class="repos-grid">
+                        <!-- Repo akan ditampilkan di sini -->
+                    </div>
+                </div>
+
+                <!-- Section: Buat Repo Baru -->
+                <div id="create-repo" class="section">
+                    <h2><i class="fas fa-plus"></i> Buat Repository Baru</h2>
+                    <div class="input-group">
+                        <input type="text" id="newRepoName" placeholder="Nama repository">
+                        <textarea id="newRepoDesc" placeholder="Deskripsi (opsional)"></textarea>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="isPrivate"> Private repository
+                            </label>
+                        </div>
+                        <button onclick="createRepository()" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Buat Repository
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section: File Explorer -->
+                <div id="file-explorer" class="section">
+                    <h2><i class="fas fa-code"></i> File Explorer</h2>
+                    <div class="input-group">
+                        <input type="text" id="repoPath" placeholder="username/repository" value="">
+                        <input type="text" id="filePath" placeholder="path/file.txt (kosongkan untuk root)">
+                        <button onclick="listRepoFiles()" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Lihat File
+                        </button>
+                        <button onclick="showFileModal('add')" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Tambah File
+                        </button>
+                    </div>
+                    <div id="file-content" class="file-content">
+                        <!-- Konten file akan ditampilkan di sini -->
+                    </div>
+                </div>
+
+                <!-- Section: Upload ZIP -->
+                <div id="upload-zip" class="section">
+                    <h2><i class="fas fa-file-archive"></i> Upload File ZIP ke Repository</h2>
+                    <div class="input-group">
+                        <input type="text" id="zipRepoName" placeholder="Nama repository (buat baru atau gunakan yang ada)">
+                        <input type="file" id="zipFile" accept=".zip">
+                        <button onclick="uploadZipToRepo()" class="btn btn-primary">
+                            <i class="fas fa-upload"></i> Upload & Push ke GitHub
+                        </button>
+                    </div>
+                    <div id="upload-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>GitHub Controller &copy; 2024 | Dibuat dengan <i class="fas fa-heart"></i></p>
+        </footer>
+    </div>
+
+    <!-- Modal untuk file operations -->
+    <div id="fileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFileModal()">&times;</span>
+            <h3 id="modalTitle"></h3>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="github-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
